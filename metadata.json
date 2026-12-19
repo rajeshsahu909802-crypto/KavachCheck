@@ -1,0 +1,6 @@
+{
+  "name": "KavachCheck — On-Device Loan Scam Checker",
+  "description": "100% on-device regional-language fake-loan message and static link checker for DECODEP HackDay 2.0 Challenge FIN07 by Team RootRebels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

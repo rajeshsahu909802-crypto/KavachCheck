@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #091724;
+  --color-navy-900: #0F2438;
+  --color-navy-800: #16324C;
+  --color-teal-700: #0F766E;
+  --color-teal-800: #115E59;
+  --color-canvas: #F2F7F7;
+  --color-amber-safe: #B45309;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F2F7F7;
+    color: #0F2438;
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  textarea,
+  input {
+    outline-color: #0F766E;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid overlay for Deep Navy hero band */
+.hero-grid-bg {
+  background-color: #0F2438;
+  background-image:
+    radial-gradient(ellipse 75% 90% at 88% 12%, rgba(15, 118, 110, 0.34) 0%, rgba(15, 36, 56, 0) 65%),
+    radial-gradient(ellipse 55% 70% at 8% 100%, rgba(22, 50, 76, 0.65) 0%, rgba(15, 36, 56, 0) 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBounce 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in-up,
+  .eq-bar {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
